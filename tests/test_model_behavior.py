@@ -115,7 +115,9 @@ def test_invariance(model, data, case):
             flips += int(((risk(model, modified) >= model[1]) != decision)[mask].sum())
             changed += int(mask.sum())
         rate = flips / changed
-    assert rate <= case["max_flip_rate"], f"{rate:.1%} des décisions changent avec {_invariance_id(case)}"
+    assert rate <= case["max_flip_rate"], (
+        f"{rate:.1%} des décisions changent avec {_invariance_id(case)}"
+    )
 
 
 # --- Directionnels (DIR) --------------------------------------------------------------------

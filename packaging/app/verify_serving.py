@@ -29,6 +29,9 @@ p_api = serve.score(rows)
 
 diff = float(np.abs(p_ref - p_api).max())
 same = float(((p_ref >= serve.THRESHOLD) == (p_api >= serve.THRESHOLD)).mean())
-print(f"{len(X)} lignes · écart max = {diff:.2e} · mêmes décisions : {same:.1%} · seuil {serve.THRESHOLD:.3f}")
+print(
+    f"{len(X)} lignes · écart max = {diff:.2e} · "
+    f"mêmes décisions : {same:.1%} · seuil {serve.THRESHOLD:.3f}"
+)
 assert diff <= 1e-12 and same == 1.0, "L'API ne prédit pas comme le modèle du registre !"
 print("OK : l'API prédit exactement comme le modèle scikit-learn.")

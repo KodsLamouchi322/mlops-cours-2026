@@ -52,4 +52,7 @@ metadata = {
     "exported_at": datetime.now(UTC).isoformat(timespec="seconds"),
 }
 (MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False))
-print(f"skops exporté : {path.stat().st_size / 1024:.0f} kB · version {mv.version} · seuil {threshold:.3f}")
+print(
+    f"skops exporté : {path.stat().st_size / 1024:.0f} kB · "
+    f"version {mv.version} · seuil {threshold:.3f}"
+)

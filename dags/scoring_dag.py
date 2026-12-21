@@ -49,7 +49,10 @@ def stage(task_id: str, module: str, *args: str, xcom=False, memory="1Gi", retri
 
 with DAG(
     dag_id="scoring_dag",
-    description="Détection de prompt injection : ingest -> validate -> prepare -> train -> evaluate -> register",
+    description=(
+        "Détection de prompt injection : "
+        "ingest -> validate -> prepare -> train -> evaluate -> register"
+    ),
     schedule=None,  # déclenchement manuel (cron possible : "0 3 * * *")
     start_date=datetime(2026, 1, 1, tzinfo=UTC),
     catchup=False,
@@ -69,4 +72,3 @@ with DAG(
     )
 
     ingest >> validate >> prepare >> train >> evaluate >> register
-

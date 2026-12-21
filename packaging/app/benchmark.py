@@ -47,9 +47,7 @@ def onnx_feed(df: pd.DataFrame) -> dict:
 
 
 def http_call(body: bytes) -> None:
-    req = urllib.request.Request(
-        f"{URL}/predict", body, {"Content-Type": "application/json"}
-    )
+    req = urllib.request.Request(f"{URL}/predict", body, {"Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=30).read()
 
 
