@@ -3,6 +3,8 @@
 Le schéma d'entrée est construit à partir de dataset.yaml : aucune colonne n'est écrite ici.
 Le modèle est chargé avec une liste FIXE de types de confiance (skops refuse tout autre type).
 
+Déployée en GitOps par Argo CD (Lab 6).
+
 Lancement local (racine du repo) :
     uv run python -m uvicorn app.serve:app --app-dir packaging --port 8000
 """

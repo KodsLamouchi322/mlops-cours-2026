@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/VOTRE_USER/mlops-cours-2026.git
+    repoURL: https://github.com/KodsLamouchi322/mlops-cours-2026.git
     targetRevision: main
     path: k8s/overlays/staging
   destination:
@@ -27,7 +27,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/VOTRE_USER/mlops-cours-2026.git
+    repoURL: https://github.com/KodsLamouchi322/mlops-cours-2026.git
     targetRevision: main
     path: k8s/overlays/prod
   destination:
