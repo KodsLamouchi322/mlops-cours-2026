@@ -26,6 +26,7 @@ _local_model_dir = ROOT / "models" / "model"
 _use_mlflow = os.getenv("USE_MLFLOW", "auto")
 if _use_mlflow == "auto":
     import socket
+
     try:
         with socket.create_connection(("localhost", 5000), timeout=3):
             _use_mlflow = "yes"

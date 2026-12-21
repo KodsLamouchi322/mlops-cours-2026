@@ -48,7 +48,9 @@ def main() -> None:
             if result.returncode == 0:
                 break
             if attempt == RETRIES:
-                raise SystemExit(f"Run {i} en échec après {RETRIES} essais : reprendre avec GRID_START={i}")
+                raise SystemExit(
+                    f"Run {i} en échec après {RETRIES} essais : reprendre avec GRID_START={i}"
+                )
             time.sleep(PAUSE_S)
     print("✓ Tous les runs sont terminés.")
 

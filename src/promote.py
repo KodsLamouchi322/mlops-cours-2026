@@ -1,10 +1,10 @@
 """Enregistre un run dans le Model Registry et le promeut avec des alias MLflow.
 
-  1. choisit le meilleur run de l'expérience « scoring » selon metrics.primary
-     (dataset.yaml) — ou le run donné par --run-id, ou le meilleur parmi --filter ;
-  2. l'enregistre comme nouvelle version de « scoring-model » (sauf s'il l'est déjà) ;
-  3. pose l'alias @challenger sur cette version ;
-  4. pose l'alias @champion SEULEMENT si la métrique atteint metrics.promotion_threshold.
+1. choisit le meilleur run de l'expérience « scoring » selon metrics.primary
+   (dataset.yaml) — ou le run donné par --run-id, ou le meilleur parmi --filter ;
+2. l'enregistre comme nouvelle version de « scoring-model » (sauf s'il l'est déjà) ;
+3. pose l'alias @challenger sur cette version ;
+4. pose l'alias @champion SEULEMENT si la métrique atteint metrics.promotion_threshold.
 """
 
 import argparse

@@ -30,12 +30,12 @@ from src.dataset_config import DatasetConfig, load_config
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 # gx/ est à la racine du projet
-SUITE = "scoring_contract"           # gx/expectations/scoring_contract.json
-CHECKPOINT = "scoring_gate"          # gx/checkpoints/scoring_gate.json
+SUITE = "scoring_contract"  # gx/expectations/scoring_contract.json
+CHECKPOINT = "scoring_gate"  # gx/checkpoints/scoring_gate.json
 REFERENCE_CSV = Path("data/processed/train.csv")  # données d'entraînement (src/prepare.py)
 REPORT_JSON = Path("reports/validation.json")
 REPORT_HTML = Path("reports/validation.html")
-MOSTLY = 0.99        # tolérance des contrôles de valeurs : jusqu'à 1 % hors domaine
+MOSTLY = 0.99  # tolérance des contrôles de valeurs : jusqu'à 1 % hors domaine
 NUMERIC_TYPES = ["int64", "int32", "float64", "float32", "Int64", "Float64"]
 TEXT_TYPES = ["object", "str", "string", "category"]
 
@@ -49,8 +49,7 @@ def build_expectations(cfg: DatasetConfig, ref: pd.DataFrame) -> list:
     numeric = [c for c in cfg.columns if c != cfg.target and pd.api.types.is_numeric_dtype(ref[c])]
     # Colonnes texte libre : pas de check sur les modalités (trop nombreuses)
     categorical = [
-        c for c in cfg.columns
-        if c not in numeric and c != cfg.target and c not in cfg.text
+        c for c in cfg.columns if c not in numeric and c != cfg.target and c not in cfg.text
     ]
 
     # 1. Structure : les colonnes du contrat sont présentes ; le lot n'est pas tronqué

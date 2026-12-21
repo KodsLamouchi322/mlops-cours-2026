@@ -19,6 +19,7 @@ def cfg():
 def sample(cfg):
     """Deux lignes synthétiques conformes au contrat."""
     row = {c: 1 for c in cfg.numeric} | {c: "x" for c in cfg.categorical}
+    row |= {c: "texte de test" for c in cfg.text}
     df = pd.DataFrame([row, row])
     for s in cfg.sensitive:
         df[s.column] = [20, 40] if s.bins else ["a", "b"]
@@ -83,10 +84,10 @@ def test_sensible_hors_features(tmp_path):
     import yaml
 
     data = yaml.safe_load((ROOT / "dataset.yaml").read_text(encoding="utf-8"))
-    data["features"]["categorical"].remove("personal_status")
+    data["sensitive"] = [{"column": "colonne_mesuree"}]
     path = tmp_path / "dataset.yaml"
     path.write_text(yaml.safe_dump(data), encoding="utf-8")
     cfg = load_config(path)
-    assert "personal_status" not in cfg.features
-    assert cfg.extra_sensitive == ["personal_status"]
-    assert "personal_status" in cfg.columns
+    assert "colonne_mesuree" not in cfg.features
+    assert cfg.extra_sensitive == ["colonne_mesuree"]
+    assert "colonne_mesuree" in cfg.columns
