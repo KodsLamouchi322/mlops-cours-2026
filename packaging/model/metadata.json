@@ -2,8 +2,8 @@
   "dataset": "prompt-injection",
   "model_name": "scoring-model",
   "model_alias": "champion",
-  "model_version": "11",
-  "run_id": "46fa2e4ef51147a4939a4a495e5cd7dd",
+  "model_version": "12",
+  "run_id": "717b18365965438393b93b221d90e71e",
   "target": "label",
   "positive_class": "attack",
   "threshold": 0.2736,
@@ -24,8 +24,8 @@
     "prompt"
   ],
   "onnx_opset": 17,
-  "onnx_sha256": "7f226e267f138f8ef6b04a49e44eeb3a184756c074b455c654132fa39cb540af",
-  "exported_at": "2026-12-25T17:51:14+00:00",
+  "onnx_sha256": "ed0397832d216b963458fb0be316e8ff99857f1a0595936efac693f0cfea70fa",
+  "exported_at": "2026-12-25T18:30:50+00:00",
   "serving_format": "skops",
-  "model_sha256": "677f565723721dd4f0ded1a8eea0000b668a2048f5b313150abfc1fde9987b01"
+  "model_sha256": "1b067e4cd82aab9e1c89361bcd02309c6163d98a44f4aa66def8ef2877206a8f"
 }
