@@ -4,6 +4,7 @@
 !dataset.yaml
 !src/__init__.py
 !src/dataset_config.py
+!src/text_stats.py
 !packaging/requirements.txt
 !packaging/app/__init__.py
 !packaging/app/serve.py
