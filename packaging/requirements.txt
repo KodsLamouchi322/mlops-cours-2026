@@ -11,3 +11,5 @@ numpy==2.5.3
 pandas==2.3.3
 scipy==1.18.1
 pyyaml==6.0.3
+# Lab 7 : métriques Prometheus (/metrics) ; 0.24 car Feast exige prometheus-client<0.25
+prometheus-client==0.24.1

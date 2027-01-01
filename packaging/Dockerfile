@@ -24,7 +24,7 @@ ENV PYTHONPATH=/deps \
 # Même arborescence que le repo : serve.py trouve dataset.yaml, src/ et le modèle sans
 # configuration. Les fichiers restent à root : l'utilisateur ml ne peut que les lire.
 COPY dataset.yaml ./
-COPY src/__init__.py src/dataset_config.py src/
+COPY src/__init__.py src/dataset_config.py src/text_stats.py src/
 COPY packaging/app/__init__.py packaging/app/serve.py packaging/app/
 # Le modèle change plus souvent que le code : dernière couche, pour profiter du cache.
 COPY packaging/model/model.skops packaging/model/metadata.json packaging/model/
